@@ -1,0 +1,106 @@
+# ===========================================================
+#  GTA-6 TikTok Clipper – Einstellungen
+#  Kopieren nach config.yaml (macht setup_mac.sh automatisch)
+# ===========================================================
+
+# Wohin die fertigen Clips kommen. iCloud Drive => sofort in der "Dateien"-App am iPhone.
+output_dir: "~/Library/Mobile Documents/com~apple~CloudDocs/TikTok-Clips"
+data_dir: "data"
+
+# ---------- QUELLEN ----------
+# WICHTIG: Nur Streamer nehmen, die Clipping erlauben (Clipping-Programm / Discord-Regeln),
+# sonst drohen Copyright-Strikes. Kanalnamen unten sind Beispiele – bitte anpassen!
+sources:
+  # Top-Clips eines Twitch-Kanals der letzten 24 h (schon von Zuschauern als lustig "gewählt")
+  - type: twitch_clips
+    name: "Kai Cenat"
+    channel: kaicenat
+    range: 24hr          # 24hr / 7d / 30d
+    limit: 20
+    min_views: 500
+    # title_must_contain: ["gta"]   # optional: nur Clips mit diesen Wörtern im Titel
+    # layout: split                 # optional: split / blur / fill (Standard: auto)
+    # facecam: {x: 0.74, y: 0.70, w: 0.24, h: 0.27}  # optional manuell (Anteile 0-1)
+
+  - type: twitch_clips
+    name: "xQc"
+    channel: xqc
+    range: 24hr
+    limit: 20
+    min_views: 1000
+
+  # Ganze Streams (VODs): lädt erst nur den Ton, KI sucht die Highlights,
+  # dann werden nur diese Abschnitte in HD geladen.
+  - type: twitch_vods
+    name: "summit1g"
+    channel: summit1g
+    limit: 1
+    title_must_contain: ["gta"]
+
+  # YouTube-Kanal (Streams oder Videos)
+  # - type: youtube
+  #   name: "IShowSpeed"
+  #   url: "https://www.youtube.com/@IShowSpeed/streams"
+  #   limit: 1
+  #   title_must_contain: ["gta"]
+  #   credit: "youtube.com/@IShowSpeed"
+
+  # Eigene Gameplay-Aufnahmen (PS5/Xbox-Clips einfach in diesen Ordner legen)
+  - type: folder
+    name: "Gameplay"
+    path: "~/Movies/GTA6-Aufnahmen"
+    layout: fill
+    credit: ""
+
+# ---------- WAS GERADE TRENDET ----------
+# Die KI bevorzugt solche Momente (wenn sie wirklich gut sind). Regelmäßig anpassen!
+trend_keywords:
+  - strip club reactions
+  - casino
+  - heist
+  - police chase / 5 stars wanted
+  - Lucia and Jason
+  - Vice City
+  - crazy NPCs / Florida man
+  - alligator
+  - car crash
+  - glitch / bug
+  - rage / fail
+
+limits:
+  clips_per_run: 4
+  clips_per_day: 8
+  min_clip_seconds: 12
+  max_clip_seconds: 55
+  vods_per_run: 1
+
+ai:
+  enabled: true
+  model: claude-opus-5-5
+  effort: medium
+  language: de        # Sprache für Hook & Beschreibung (de / en)
+
+transcribe:
+  model: small        # tiny = schnell, small = gut, medium = sehr gut (langsamer)
+  language: null      # null = automatisch
+
+style:
+  layout: auto        # auto = Facecam oben + Gameplay unten, wenn Facecam erkannt
+  font: "Arial Black"
+  subtitle_size: 92
+  highlight_color: "#FFE600"
+  hook_seconds: 3.0
+  zoom_punches: true
+  sound_effects: true
+  progress_bar: true
+  credit: true
+  uppercase: true
+  words_per_chunk: 3
+
+delivery:
+  photos_import: true   # Clip landet in der Fotos-App -> iCloud -> iPhone-Galerie
+  notify: true
+  telegram:             # optional: Clip + fertige Caption direkt aufs Handy
+    enabled: false
+    bot_token_env: TELEGRAM_BOT_TOKEN
+    chat_id: ""
